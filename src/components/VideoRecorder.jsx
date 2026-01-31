@@ -91,36 +91,36 @@ export default function VideoRecorder({onRecorded, maxSeconds = 60}){
       <div className="recorder-controls">
         {!recording && !previewUrl && (
           <>
-            <div style={{background: '#eff6ff', padding: '16px', borderRadius: '12px', marginBottom: '16px', border: '1px solid #bfdbfe'}}>
-              <div style={{fontSize: '12px', fontWeight: '600', color: '#1e40af', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px'}}>What to include</div>
-              <ul style={{fontSize: '13px', color: '#1e3a8a', lineHeight: '1.6', marginLeft: '16px', margin: '0'}}>
-                <li>Introduce yourself briefly</li>
-                <li>Share projects you've built</li>
-                <li>Mention internships or work experience</li>
+            <div style={{background: 'linear-gradient(135deg, #ffe5e5 0%, #fff5e5 100%)', padding: '14px', borderRadius: '12px', marginBottom: '14px', border: '2px solid #ffcccc'}}>
+              <div style={{fontSize: '12px', fontWeight: '700', color: '#ff6b6b', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.5px'}}>✨ Make It Count!</div>
+              <ul style={{fontSize: '13px', color: '#c92a2a', lineHeight: '1.7', marginLeft: '18px', margin: '0'}}>
+                <li>👋 Say hi! Introduce yourself with personality</li>
+                <li>💪 Show off! Talk about your awesome projects</li>
+                <li>🚀 Inspire! Share your skills & experience</li>
               </ul>
             </div>
-            <button type="button" className="btn primary" onClick={startRecording} style={{width: '100%'}}>🎬 Start Recording</button>
-            <div className="recorder-info">30–60 seconds • Max 1 minute</div>
+            <button type="button" className="btn primary" onClick={startRecording} style={{width: '100%', animation: 'fadeInUp 0.5s ease-out 0.75s both'}}>🎬 Let's Roll!</button>
+            <div style={{fontSize: '12px', color: 'var(--text-tertiary)', textAlign: 'center', marginTop: '10px', animation: 'fadeInUp 0.5s ease-out 0.8s both', fontWeight: '500'}}>30–60 seconds of pure magic ✨</div>
           </>
         )}
 
         {recording && (
           <>
-            <div className="timer">{time}s / {maxSeconds}s</div>
-            <button type="button" className="btn danger" onClick={stopRecording} style={{width: '100%'}}>⏹ Stop Recording</button>
-            <div className="recorder-info">Recording in progress...</div>
+            <div className="timer" style={{animation: 'pulse 1s infinite'}}>{time}s / {maxSeconds}s</div>
+            <button type="button" className="btn danger" onClick={stopRecording} style={{width: '100%'}}>⏹ Stop & Review</button>
+            <div style={{fontSize: '12px', color: '#ef4444', textAlign: 'center', fontWeight: '700', marginTop: '6px', animation: 'softBounce 2s infinite'}}>🔴 Keep rolling...</div>
           </>
         )}
 
         {previewUrl && (
           <>
-            <div style={{background: '#f0fdf4', padding: '10px 12px', borderRadius: '10px', border: '1px solid #86efac', marginBottom: '12px', fontSize: '12px', color: '#166534', fontWeight: '600', textAlign: 'center'}}>✓ Video recorded successfully</div>
-            <button type="button" className="btn primary" onClick={togglePlayback} style={{width: '100%', background: isPlaying ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' : 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)'}}>
-              {isPlaying ? '⏸ Pause Video' : '▶ Review Video'}
+            <div style={{background: 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)', padding: '12px', borderRadius: '12px', marginBottom: '12px', border: '2px solid #6bcf7f', fontSize: '13px', color: '#065f46', fontWeight: '700', textAlign: 'center', animation: 'slideInLeft 0.4s ease-out'}}>🎉 You Nailed It!</div>
+            <button type="button" className="btn primary" onClick={togglePlayback} style={{width: '100%', animation: 'fadeInUp 0.5s ease-out 0.1s both'}}>
+              {isPlaying ? '⏸ Pause' : '▶ Watch & Review'}
             </button>
-            <button type="button" className="btn secondary" onClick={()=>{const a = document.createElement('a'); a.href=previewUrl; a.download='intro.webm'; a.click()}} style={{width: '100%'}}>📥 Download</button>
-            <button type="button" className="btn danger" onClick={reset} style={{width: '100%'}}>🔄 Remove & Record Again</button>
-            <div className="recorder-info">Ready to submit</div>
+            <button type="button" className="btn secondary" onClick={()=>{const a = document.createElement('a'); a.href=previewUrl; a.download='intro.webm'; a.click()}} style={{width: '100%', animation: 'fadeInUp 0.5s ease-out 0.15s both'}}>📥 Save Video</button>
+            <button type="button" className="btn danger" onClick={reset} style={{width: '100%', animation: 'fadeInUp 0.5s ease-out 0.2s both'}}>🔄 Try Again</button>
+            <div style={{fontSize: '12px', color: '#6bcf7f', textAlign: 'center', fontWeight: '600', marginTop: '10px', animation: 'fadeInUp 0.5s ease-out 0.25s both'}}>✨ Ready to submit your magic!</div>
           </>
         )}
       </div>
